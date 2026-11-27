@@ -1,0 +1,153 @@
+/* Reset básico e fundo escuro */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-family: 'Georgia', serif; /* Fonte serifada para o menu e texto */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Cabeçalho */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo-box {
+    background-color: #3d0922; /* Fundo vinho do logotipo */
+    padding: 10px 22px;
+    border-radius: 4px;
+}
+
+.logo-box img {
+    height: 36px;
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f1f5f9;
+    font-size: 1.05rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #65d636; /* Verde das folhas ao passar o mouse */
+}
+
+/* Container Principal */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 8% 60px 8%;
+    gap: 40px;
+}
+
+/* Coluna da Esquerda */
+.hero-left {
+    max-width: 560px;
+}
+
+/* Título "JUICES" */
+.brand-title {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 5.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    line-height: 1;
+}
+
+/* Imagem da folha substituindo a letra "I" */
+.leaf-letter {
+    height: 82px;
+    margin: 0 4px;
+    object-fit: contain;
+}
+
+/* Texto descritivo */
+.hero-description {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    margin-bottom: 42px;
+}
+
+/* Galeria das 4 garrafinhas */
+.flavors-gallery {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.flavor-item img {
+    height: 115px;
+    width: auto;
+    cursor: pointer;
+    /* Brilho suave branco atrás de cada garrafinha */
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.flavor-item img:hover {
+    transform: translateY(-8px) scale(1.05);
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.6));
+}
+
+/* Coluna da Direita (Garrafa Grande) */
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-bottle {
+    max-width: 390px;
+    width: 100%;
+    height: auto;
+    /* Inclina a garrafa caso a imagem original esteja em pé */
+    transform: rotate(-32deg);
+    filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.75));
+    transition: transform 0.3s ease;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .brand-title {
+        justify-content: center;
+        font-size: 4rem;
+    }
+
+    .flavors-gallery {
+        justify-content: center;
+    }
+
+    .main-bottle {
+        max-width: 260px;
+        margin-top: 30px;
+    }
+}
